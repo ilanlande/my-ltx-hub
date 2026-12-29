@@ -1,6 +1,0 @@
-{
-  "name": "my-ltx-hub",
-  "private": true,
-  "description": "my-ltx-hub — Cloudflare Pages static site + Pages Functions API",
-  "scripts": {}
-}
