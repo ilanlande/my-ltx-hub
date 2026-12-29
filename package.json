@@ -1,11 +1,6 @@
 {
   "name": "my-ltx-hub",
   "private": true,
-  "description": "my-ltx-hub static site + Pages Functions API",
-  "scripts": {
-    "deploy": "wrangler pages deploy . --project-name=my-ltx-hub --branch=main"
-  },
-  "devDependencies": {
-    "wrangler": "^4.165.0"
-  }
+  "description": "my-ltx-hub — Cloudflare Pages static site + Pages Functions API",
+  "scripts": {}
 }

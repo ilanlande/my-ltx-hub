@@ -39,8 +39,11 @@ git push -u origin main
 
 1. 打开 https://dash.cloudflare.com/ → **Workers 和 Pages** → **创建** → **Pages** → **连接到 Git**。
 2. 选择 `ilanlande/my-ltx-hub`。
-3. 构建配置：**框架预设 None**，**不填构建命令（保持默认自动）**，**构建输出目录 `.`**（留空或填一个点）。
-   - 注意：仓库里放的是 `wrangler.toml.example`，没有 `wrangler.toml`，Cloudflare Pages 会按纯静态站 + Functions 直接发布，不会误触发 `npx wrangler deploy`。
+3. 构建配置（关键，别让 Cloudflare 自动跑 `npx wrangler deploy`）：
+   - **框架预设**：`None`
+   - **构建命令**：手动填写 `true`（或填 `echo skip`），**不要留空**——留空时 Cloudflare 检测到 `package.json` 会自动执行 `npx wrangler deploy` 导致失败
+   - **构建输出目录**：`.`（一个点）
+   - 仓库里只有 `wrangler.toml.example`、没有 `wrangler.toml`，且 `package.json` 不含 wrangler 依赖与 deploy 脚本，Pages 会按纯静态站 + Pages Functions 发布。
 4. 点「保存并部署」，得到 `https://my-ltx-hub.pages.dev`（或带随机后缀）。
 
 ### 3. 绑定自己的 KV（评论/投稿/反馈功能需要）
