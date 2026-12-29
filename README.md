@@ -45,7 +45,7 @@ git push -u origin main
    - **构建命令**：留空
    - **部署命令**：留空
    - **根目录（构建输出目录）**：`.`（一个点）
-   - 仓库里**没有 `package.json`、没有 `wrangler.toml`**（只有 `wrangler.toml.example`），Cloudflare Pages 按纯静态站 + Pages Functions 直接发布。
+   - 仓库里**没有 `package.json`、没有 `wrangler.toml`**（只有 `package.json.example` 和 `wrangler.toml.example` 两个示例文件），Cloudflare Pages 按纯静态站 + Pages Functions 直接发布。
 4. 点「保存并部署」，得到 `https://my-ltx-hub.pages.dev`（或带随机后缀）。
 
 ### 3. 绑定自己的 KV（评论/投稿/反馈功能需要）
