@@ -1,0 +1,9 @@
+name = "my-ltx-hub"
+compatibility_date = "2026-11-20"
+pages_build_output_dir = "."
+
+# Cloudflare 控制台创建你自己的 KV 命名空间后，把 ID 填到这里（或在 Pages 设置页绑定）：
+# [[kv_namespaces]]
+# binding = "LTX_KV"
+# id = "<YOUR_KV_NAMESPACE_ID>"
+# preview_id = "<YOUR_PREVIEW_KV_NAMESPACE_ID>"
