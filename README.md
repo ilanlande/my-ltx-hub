@@ -17,6 +17,7 @@ my-ltx-hub/
 ├── functions/api/               # Cloudflare Pages Functions（评论/投稿/反馈/图片代理/XDown 等）
 ├── .github/workflows/sync.yml   # 每 30 分钟自动巡检 + 熔断退避 + 自动提交
 ├── wrangler.toml.example        # Pages 项目名与 KV 绑定示例（不参与 Cloudflare 自动构建）
+├── package.json.example         # 仅本地 wrangler 手动部署用示例（不参与 Cloudflare 自动构建）
 ├── _headers / _routes.json      # 缓存头与 /api/* 路由
 ├── xdown/ / tv/ / dl/           # 配套下载页、电视订阅、APK
 └── README.md
@@ -41,9 +42,10 @@ git push -u origin main
 2. 选择 `ilanlande/my-ltx-hub`。
 3. 构建配置（关键，别让 Cloudflare 自动跑 `npx wrangler deploy`）：
    - **框架预设**：`None`
-   - **构建命令**：手动填写 `true`（或填 `echo skip`），**不要留空**——留空时 Cloudflare 检测到 `package.json` 会自动执行 `npx wrangler deploy` 导致失败
-   - **构建输出目录**：`.`（一个点）
-   - 仓库里只有 `wrangler.toml.example`、没有 `wrangler.toml`，且 `package.json` 不含 wrangler 依赖与 deploy 脚本，Pages 会按纯静态站 + Pages Functions 发布。
+   - **构建命令**：留空
+   - **部署命令**：留空
+   - **根目录（构建输出目录）**：`.`（一个点）
+   - 仓库里**没有 `package.json`、没有 `wrangler.toml`**（只有 `wrangler.toml.example`），Cloudflare Pages 按纯静态站 + Pages Functions 直接发布。
 4. 点「保存并部署」，得到 `https://my-ltx-hub.pages.dev`（或带随机后缀）。
 
 ### 3. 绑定自己的 KV（评论/投稿/反馈功能需要）
