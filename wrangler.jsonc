@@ -1,0 +1,16 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "my-ltx-hub",
+  "main": "worker.js",
+  "compatibility_date": "2026-11-20",
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "single-page-application"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "LTX_KV",
+      "id": "53ae13b70de0444d898d0c04d206e1de"
+    }
+  ]
+}
