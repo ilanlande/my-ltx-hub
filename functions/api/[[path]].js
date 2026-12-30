@@ -66,6 +66,7 @@ export async function onRequest(context) {
   const method = request.method;
 
   if (method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
+  if (path === '/api/diag') return json({ ok: true, marker: 'diag-live-20261230f', envKeys: Object.keys(env || {}) }, 200);
 
   const KV = env && env.LTX_KV;
   if (!KV) return err('kv binding missing', 500);
@@ -295,3 +296,4 @@ export async function onRequest(context) {
     return err('server error: ' + (e && e.message ? e.message : 'unknown'), 500);
   }
 }
+
